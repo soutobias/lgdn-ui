@@ -15,25 +15,13 @@ export default function ChatBox({ onResults }: Props) {
     if (!message.trim()) return;
 
 
-    // const res = await fetch("/api/mcp", {
-    //   method: "POST",
-    //   body: JSON.stringify({
-    //     tool: "similar_by_osm_query",
-    //     args: { query: message, limit: 20 },
-    //   }),
-    // });
-
-    const res = await fetch("http://localhost:8000/search/osm_query", {
+    const res = await fetch("/api/mcp", {
       method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
       body: JSON.stringify({
-        query: message,
-        limit: 5
+        tool: "search_by_osm_query",
+        args: { query: message, limit: 20 },
       }),
     });
-
 
     const json = await res.json();
 
@@ -42,7 +30,7 @@ export default function ChatBox({ onResults }: Props) {
       return;
     }
 
-    onResults(json);
+    onResults(json.data as ChipFeatureCollection);
     setMessage("");
   }
 

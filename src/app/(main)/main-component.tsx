@@ -16,7 +16,6 @@ export function MainComponent() {
       <div className="flex-1 relative">
         <MapView chips={chips} />
       </div>
-
       <ChatBox onResults={setChips} />
     </div>
   );
